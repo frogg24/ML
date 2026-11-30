@@ -1,0 +1,311 @@
+{
+  "settings": {
+    "epochs": 10,
+    "batch_size": 16,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "channels": 64,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.2,
+    "threshold": 0.5,
+    "seed": 42,
+    "cpu_threads": 4,
+    "feature_groups": [
+      "basic",
+      "wav2vec",
+      "hubert"
+    ],
+    "validation_fold": 0,
+    "calibration_fold": 1
+  },
+  "data": {
+    "fit_folds": [
+      2,
+      3,
+      4
+    ],
+    "fit_examples": 492,
+    "calibration_fold": 1,
+    "calibration_examples": 168,
+    "evaluation_fold": 0,
+    "evaluation_examples": 172,
+    "evaluation_speakers": [
+      "9014"
+    ],
+    "test_used": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3215254948837036,
+      "calibration_loss": 0.17221886435926345
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.14034918273490066,
+      "calibration_loss": 0.07441791437325976
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.06474003759530887,
+      "calibration_loss": 0.07694398845817217
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.03863588895638639,
+      "calibration_loss": 0.09020431141211585
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.025380189585750564,
+      "calibration_loss": 0.06031113967914333
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.021895901041513316,
+      "calibration_loss": 0.06391698478633034
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.015560453144218634,
+      "calibration_loss": 0.058280729401542955
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.011864584690657227,
+      "calibration_loss": 0.06560942347161079
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.007389433511418749,
+      "calibration_loss": 0.044627868247380166
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.007584009650753239,
+      "calibration_loss": 0.08203141433173823
+    }
+  ],
+  "best_epoch": 9,
+  "best_calibration_loss": 0.044627868247380166,
+  "localization": {
+    "threshold": 0.5,
+    "match_iou": 0.5,
+    "frame": {
+      "matrix": {
+        "tp": 6300,
+        "tn": 37782,
+        "fp": 2214,
+        "fn": 418
+      },
+      "accuracy": 0.9436571477501391,
+      "precision": 0.7399577167019028,
+      "recall": 0.9377791009228937,
+      "specificity": 0.9446444644464447,
+      "balanced_accuracy": 0.9412117826846692,
+      "f1": 0.8272058823529411,
+      "always_real": {
+        "matrix": {
+          "tp": 0,
+          "tn": 39996,
+          "fp": 0,
+          "fn": 6718
+        },
+        "accuracy": 0.8561887228668065,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.5,
+        "f1": 0.0
+      },
+      "average_precision": 0.8975036191121446,
+      "roc_auc": 0.9831719309918489
+    },
+    "durations": [
+      {
+        "minimum_ms": 0,
+        "found": 75,
+        "missed": 11,
+        "truth_total": 86,
+        "unmatched_predictions": 236,
+        "false_alarm_records": 39,
+        "negative_records": 86,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 16,
+            "total": 43
+          },
+          "REAL_SPLICE": {
+            "alarms": 23,
+            "total": 43
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          20.0,
+          100.0,
+          120.0,
+          140.0,
+          160.0,
+          160.0,
+          160.0,
+          160.0,
+          180.0,
+          180.0,
+          200.0,
+          220.0,
+          220.0,
+          220.0,
+          240.0,
+          240.0,
+          260.0,
+          260.0,
+          260.0,
+          280.0,
+          280.0,
+          300.0,
+          320.0,
+          360.0,
+          380.0,
+          420.0,
+          440.0,
+          440.0,
+          460.0,
+          480.0,
+          500.0,
+          540.0,
+          580.0,
+          660.0,
+          740.0,
+          860.0,
+          1040.0,
+          1140.0,
+          1140.0
+        ]
+      },
+      {
+        "minimum_ms": 100,
+        "found": 75,
+        "missed": 11,
+        "truth_total": 86,
+        "unmatched_predictions": 164,
+        "false_alarm_records": 38,
+        "negative_records": 86,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 16,
+            "total": 43
+          },
+          "REAL_SPLICE": {
+            "alarms": 22,
+            "total": 43
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          100.0,
+          120.0,
+          140.0,
+          160.0,
+          160.0,
+          160.0,
+          160.0,
+          180.0,
+          180.0,
+          200.0,
+          220.0,
+          220.0,
+          220.0,
+          240.0,
+          240.0,
+          260.0,
+          260.0,
+          260.0,
+          280.0,
+          280.0,
+          300.0,
+          320.0,
+          360.0,
+          380.0,
+          420.0,
+          440.0,
+          440.0,
+          460.0,
+          480.0,
+          500.0,
+          540.0,
+          580.0,
+          660.0,
+          740.0,
+          860.0,
+          1040.0,
+          1140.0,
+          1140.0
+        ]
+      },
+      {
+        "minimum_ms": 200,
+        "found": 75,
+        "missed": 11,
+        "truth_total": 86,
+        "unmatched_predictions": 115,
+        "false_alarm_records": 29,
+        "negative_records": 86,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 12,
+            "total": 43
+          },
+          "REAL_SPLICE": {
+            "alarms": 17,
+            "total": 43
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          200.0,
+          220.0,
+          220.0,
+          220.0,
+          240.0,
+          240.0,
+          260.0,
+          260.0,
+          260.0,
+          280.0,
+          280.0,
+          300.0,
+          320.0,
+          360.0,
+          380.0,
+          420.0,
+          440.0,
+          440.0,
+          460.0,
+          480.0,
+          500.0,
+          540.0,
+          580.0,
+          660.0,
+          740.0,
+          860.0,
+          1040.0,
+          1140.0,
+          1140.0
+        ]
+      }
+    ],
+    "split": "train",
+    "validation_fold": 0,
+    "epoch": 9,
+    "examples": 172,
+    "test_used": false
+  }
+}

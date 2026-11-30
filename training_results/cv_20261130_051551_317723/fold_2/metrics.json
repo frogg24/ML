@@ -1,0 +1,394 @@
+{
+  "settings": {
+    "epochs": 10,
+    "batch_size": 16,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "channels": 64,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.2,
+    "threshold": 0.5,
+    "seed": 42,
+    "cpu_threads": 4,
+    "feature_groups": [
+      "basic",
+      "wav2vec",
+      "hubert"
+    ],
+    "validation_fold": 2,
+    "calibration_fold": 3
+  },
+  "data": {
+    "fit_folds": [
+      0,
+      1,
+      4
+    ],
+    "fit_examples": 508,
+    "calibration_fold": 3,
+    "calibration_examples": 156,
+    "evaluation_fold": 2,
+    "evaluation_examples": 168,
+    "evaluation_speakers": [
+      "8086"
+    ],
+    "test_used": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.32860600722264716,
+      "calibration_loss": 0.188011512128799
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.10578031967787642,
+      "calibration_loss": 0.08313424807075603
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.046950845511847666,
+      "calibration_loss": 0.05682294547000578
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.02966795341463428,
+      "calibration_loss": 0.03264576303544868
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.01701540397555763,
+      "calibration_loss": 0.03524565578099368
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.012679010400200768,
+      "calibration_loss": 0.03663193060995874
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.012945921347243539,
+      "calibration_loss": 0.04458478436324574
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0067872612221770426,
+      "calibration_loss": 0.03553528977626717
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.005224900050274961,
+      "calibration_loss": 0.032918205841078504
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.005263711950622598,
+      "calibration_loss": 0.0319380126304383
+    }
+  ],
+  "best_epoch": 10,
+  "best_calibration_loss": 0.0319380126304383,
+  "localization": {
+    "threshold": 0.5,
+    "match_iou": 0.5,
+    "frame": {
+      "matrix": {
+        "tp": 6561,
+        "tn": 30767,
+        "fp": 9338,
+        "fn": 102
+      },
+      "accuracy": 0.7981525829627095,
+      "precision": 0.4126674633624756,
+      "recall": 0.984691580369203,
+      "specificity": 0.7671612018451565,
+      "balanced_accuracy": 0.8759263911071797,
+      "f1": 0.5815973761191384,
+      "always_real": {
+        "matrix": {
+          "tp": 0,
+          "tn": 40105,
+          "fp": 0,
+          "fn": 6663
+        },
+        "accuracy": 0.8575307902839548,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.5,
+        "f1": 0.0
+      },
+      "average_precision": 0.7529450293748454,
+      "roc_auc": 0.9552706207588841
+    },
+    "durations": [
+      {
+        "minimum_ms": 0,
+        "found": 77,
+        "missed": 7,
+        "truth_total": 84,
+        "unmatched_predictions": 494,
+        "false_alarm_records": 67,
+        "negative_records": 84,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 31,
+            "total": 42
+          },
+          "REAL_SPLICE": {
+            "alarms": 36,
+            "total": 42
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 40.0,
+        "longest_false_runs_ms": [
+          20.0,
+          40.0,
+          80.0,
+          140.0,
+          140.0,
+          140.0,
+          160.0,
+          160.0,
+          180.0,
+          200.0,
+          200.0,
+          200.0,
+          220.0,
+          220.0,
+          240.0,
+          240.0,
+          240.0,
+          240.0,
+          240.0,
+          280.0,
+          280.0,
+          280.0,
+          280.0,
+          360.0,
+          360.0,
+          360.0,
+          380.0,
+          380.0,
+          440.0,
+          460.0,
+          460.0,
+          500.0,
+          500.0,
+          540.0,
+          540.0,
+          540.0,
+          560.0,
+          560.0,
+          580.0,
+          600.0,
+          660.0,
+          660.0,
+          660.0,
+          680.0,
+          720.0,
+          800.0,
+          820.0,
+          900.0,
+          980.0,
+          1060.0,
+          1140.0,
+          1140.0,
+          1260.0,
+          1280.0,
+          1300.0,
+          1340.0,
+          1340.0,
+          1480.0,
+          1580.0,
+          1620.0,
+          1900.0,
+          1920.0,
+          2160.0,
+          2400.0,
+          2820.0,
+          3240.0,
+          4360.0
+        ]
+      },
+      {
+        "minimum_ms": 100,
+        "found": 77,
+        "missed": 7,
+        "truth_total": 84,
+        "unmatched_predictions": 334,
+        "false_alarm_records": 64,
+        "negative_records": 84,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 30,
+            "total": 42
+          },
+          "REAL_SPLICE": {
+            "alarms": 34,
+            "total": 42
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 40.0,
+        "longest_false_runs_ms": [
+          140.0,
+          140.0,
+          140.0,
+          160.0,
+          160.0,
+          180.0,
+          200.0,
+          200.0,
+          200.0,
+          220.0,
+          220.0,
+          240.0,
+          240.0,
+          240.0,
+          240.0,
+          240.0,
+          280.0,
+          280.0,
+          280.0,
+          280.0,
+          360.0,
+          360.0,
+          360.0,
+          380.0,
+          380.0,
+          440.0,
+          460.0,
+          460.0,
+          500.0,
+          500.0,
+          540.0,
+          540.0,
+          540.0,
+          560.0,
+          560.0,
+          580.0,
+          600.0,
+          660.0,
+          660.0,
+          660.0,
+          680.0,
+          720.0,
+          800.0,
+          820.0,
+          900.0,
+          980.0,
+          1060.0,
+          1140.0,
+          1140.0,
+          1260.0,
+          1280.0,
+          1300.0,
+          1340.0,
+          1340.0,
+          1480.0,
+          1580.0,
+          1620.0,
+          1900.0,
+          1920.0,
+          2160.0,
+          2400.0,
+          2820.0,
+          3240.0,
+          4360.0
+        ]
+      },
+      {
+        "minimum_ms": 200,
+        "found": 77,
+        "missed": 7,
+        "truth_total": 84,
+        "unmatched_predictions": 241,
+        "false_alarm_records": 58,
+        "negative_records": 84,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 25,
+            "total": 42
+          },
+          "REAL_SPLICE": {
+            "alarms": 33,
+            "total": 42
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 40.0,
+        "longest_false_runs_ms": [
+          200.0,
+          200.0,
+          200.0,
+          220.0,
+          220.0,
+          240.0,
+          240.0,
+          240.0,
+          240.0,
+          240.0,
+          280.0,
+          280.0,
+          280.0,
+          280.0,
+          360.0,
+          360.0,
+          360.0,
+          380.0,
+          380.0,
+          440.0,
+          460.0,
+          460.0,
+          500.0,
+          500.0,
+          540.0,
+          540.0,
+          540.0,
+          560.0,
+          560.0,
+          580.0,
+          600.0,
+          660.0,
+          660.0,
+          660.0,
+          680.0,
+          720.0,
+          800.0,
+          820.0,
+          900.0,
+          980.0,
+          1060.0,
+          1140.0,
+          1140.0,
+          1260.0,
+          1280.0,
+          1300.0,
+          1340.0,
+          1340.0,
+          1480.0,
+          1580.0,
+          1620.0,
+          1900.0,
+          1920.0,
+          2160.0,
+          2400.0,
+          2820.0,
+          3240.0,
+          4360.0
+        ]
+      }
+    ],
+    "split": "train",
+    "validation_fold": 2,
+    "epoch": 10,
+    "examples": 168,
+    "test_used": false
+  }
+}
