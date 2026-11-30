@@ -1,0 +1,43 @@
+# Python environments and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local credentials and desktop files
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+~$*
+
+# Original Russian LibriSpeech corpus and the generated dataset
+/train/
+/dev/
+/test/
+/ruls_data.tar.gz
+/partial_spoof_pilot_v2/
+
+# Local audio, feature arrays and model weights
+/models/
+*.wav
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Keep lightweight experiment reports, not generated training artifacts
+/training_results/**/*
+!/training_results/**/
+!/training_results/**/report.md
+!/training_results/**/metrics.json
+
+# Personal coursework documents
+/отчеты/
