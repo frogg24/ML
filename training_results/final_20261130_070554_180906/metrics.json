@@ -1,0 +1,235 @@
+{
+  "settings": {
+    "epochs": 6,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "channels": 64,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.2,
+    "threshold": 0.5,
+    "seed": 42,
+    "cpu_threads": 4,
+    "feature_groups": [
+      "basic",
+      "wav2vec",
+      "hubert"
+    ],
+    "minimum_durations_ms": [
+      0,
+      200
+    ]
+  },
+  "protocol": "full_train_then_test",
+  "selected_cv": "training_results\\cv_20261130_024557_143615\\metrics.json",
+  "data": {
+    "fit_examples": 832,
+    "test_examples": 216,
+    "fit_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train_speakers": 5,
+    "test_speakers": 7
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2494196735705068,
+      "updates": 52
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.06315706010849241,
+      "updates": 52
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.03694421700262482,
+      "updates": 52
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.026041058457560485,
+      "updates": 52
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.020679937577703287,
+      "updates": 52
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.01343691678167746,
+      "updates": 52
+    }
+  ],
+  "localization": {
+    "threshold": 0.5,
+    "match_iou": 0.5,
+    "frame": {
+      "matrix": {
+        "tp": 8221,
+        "tn": 54905,
+        "fp": 5884,
+        "fn": 716
+      },
+      "accuracy": 0.905343774201876,
+      "precision": 0.5828429634881248,
+      "recall": 0.9198836298534184,
+      "specificity": 0.903206172169307,
+      "balanced_accuracy": 0.9115449010113628,
+      "f1": 0.7135665306831004,
+      "always_real": {
+        "matrix": {
+          "tp": 0,
+          "tn": 60789,
+          "fp": 0,
+          "fn": 8937
+        },
+        "accuracy": 0.8718268651579038,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.5,
+        "f1": 0.0
+      },
+      "average_precision": 0.8406326103047822,
+      "roc_auc": 0.9709441245959595
+    },
+    "durations": [
+      {
+        "minimum_ms": 0,
+        "found": 96,
+        "missed": 12,
+        "truth_total": 108,
+        "unmatched_predictions": 488,
+        "false_alarm_records": 42,
+        "negative_records": 108,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 20,
+            "total": 54
+          },
+          "REAL_SPLICE": {
+            "alarms": 22,
+            "total": 54
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          20.0,
+          20.0,
+          20.0,
+          40.0,
+          60.0,
+          60.0,
+          100.0,
+          100.0,
+          160.0,
+          160.0,
+          160.0,
+          220.0,
+          240.0,
+          260.0,
+          280.0,
+          300.0,
+          320.0,
+          320.0,
+          360.0,
+          400.0,
+          420.0,
+          440.0,
+          460.0,
+          520.0,
+          600.0,
+          720.0,
+          780.0,
+          780.0,
+          840.0,
+          900.0,
+          920.0,
+          980.0,
+          980.0,
+          1080.0,
+          1100.0,
+          1100.0,
+          1120.0,
+          1120.0,
+          1200.0,
+          1500.0,
+          1560.0,
+          1920.0
+        ]
+      },
+      {
+        "minimum_ms": 200,
+        "found": 96,
+        "missed": 12,
+        "truth_total": 108,
+        "unmatched_predictions": 208,
+        "false_alarm_records": 31,
+        "negative_records": 108,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 15,
+            "total": 54
+          },
+          "REAL_SPLICE": {
+            "alarms": 16,
+            "total": 54
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          220.0,
+          240.0,
+          260.0,
+          280.0,
+          300.0,
+          320.0,
+          320.0,
+          360.0,
+          400.0,
+          420.0,
+          440.0,
+          460.0,
+          520.0,
+          600.0,
+          720.0,
+          780.0,
+          780.0,
+          840.0,
+          900.0,
+          920.0,
+          980.0,
+          980.0,
+          1080.0,
+          1100.0,
+          1100.0,
+          1120.0,
+          1120.0,
+          1200.0,
+          1500.0,
+          1560.0,
+          1920.0
+        ]
+      }
+    ],
+    "split": "test",
+    "examples": 216,
+    "comparison": {
+      "false_alarm_change": -11,
+      "found_change": 0
+    }
+  }
+}

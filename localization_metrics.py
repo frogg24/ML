@@ -17,7 +17,11 @@ def predict_validation(folder, data_dir, model_class):
                 if r['split'] == 'train' and r['fold'] == settings['validation_fold']]
     if not rows:
         raise ValueError('Проверочный фолд пуст.')
+    return predict_rows(rows, data_dir, model_class, checkpoint), checkpoint
 
+
+def predict_rows(rows, data_dir, model_class, checkpoint):
+    settings = checkpoint['settings']
     dims = tuple(checkpoint['feature_dims'])
     model = model_class(dims, settings['channels'], settings['dilations'], settings['dropout']).eval()
     model.load_state_dict(checkpoint['model_state'])
@@ -51,7 +55,7 @@ def predict_validation(folder, data_dir, model_class):
             scores = model(x_batch, mask).sigmoid().numpy()
             for j, (x, example) in enumerate(batch):
                 predictions.append(dict(example, scores=scores[j, :len(x)].copy()))
-    return predictions, checkpoint
+    return predictions
 
 
 def _fraction(n, d):
@@ -124,7 +128,7 @@ def _interval_metrics(examples, threshold, minimum_ms, match_iou) -> dict[str, A
                 longest_false_runs_ms=sorted(longest_false_runs))
 
 
-def calculate_localization_metrics(examples, threshold) -> dict[str, Any]:
+def calculate_localization_metrics(examples, threshold, minimum_durations=(0, 100, 200)) -> dict[str, Any]:
     y = np.concatenate([e['y'][e['valid']] for e in examples])
     p = np.concatenate([e['scores'][e['valid']] for e in examples])
     flags = p >= threshold
@@ -135,24 +139,25 @@ def calculate_localization_metrics(examples, threshold) -> dict[str, Any]:
     frame['roc_auc'] = float(roc_auc_score(y, p)) if both_classes else None
     match_iou = 0.5
     return dict(threshold=threshold, match_iou=match_iou, frame=frame,
-                durations=[_interval_metrics(examples, threshold, ms, match_iou) for ms in (0, 100, 200)])
+                durations=[_interval_metrics(examples, threshold, ms, match_iou) for ms in minimum_durations])
 
 
 def _format(value, fmt):
     return '—' if value is None else format(value, fmt)
 
 
-def save_localization_report(folder, result):
+def save_localization_report(folder, result, *, heading='## Расширенная оценка', intro=None):
     md_path, json_path = folder / 'report.md', folder / 'metrics.json'
     saved = json.loads(json_path.read_text(encoding='utf-8'))
     saved['localization'] = result
     output = json.dumps(saved, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
-    heading = '## Расширенная оценка'
     base = md_path.read_text(encoding='utf-8').split('\n' + heading, 1)[0].rstrip()
     frame = result['frame']
     m = frame['matrix']
-    lines = [heading, '',
-             f"Сохранённые веса лучшей эпохи, проверочный фолд {saved.get('settings', {}).get('validation_fold', '—')} внутри train. Отдельный test не использовался.",
+    if intro is None:
+        intro = (f"Сохранённые веса лучшей эпохи, проверочный фолд {saved.get('settings', {}).get('validation_fold', '—')} внутри train. "
+                 'Отдельный test не использовался.')
+    lines = [heading, '', intro,
              f"Порог оценки кадра: `{result['threshold']}`. Положительный класс — синтетическая речь.",
              '', '### Кадры', '',
              'Кадры с `label_valid=False` исключены.', '',
@@ -182,7 +187,10 @@ def save_localization_report(folder, result):
     durations = result['durations'][0]['longest_false_runs_ms']
     if durations:
         lines += ['', f"Длительность самой длинной ложной отметки в каждой записи с тревогой (мс): {', '.join(format(ms, 'g') for ms in durations)}."]
-    lines += ['', 'Ошибки границ считаются только для найденных вставок. Фильтры длительности сравниваются на проверочных данных и не считаются окончательно выбранными.']
+    note = ('Варианты фильтра заданы до просмотра test; ни порог, ни веса по нему не подбирались.'
+            if result.get('split') == 'test' else
+            'Фильтры длительности сравниваются на проверочных данных и не считаются окончательно выбранными.')
+    lines += ['', 'Ошибки границ считаются только для найденных вставок. ' + note]
     md_path.write_text(base + '\n\n' + '\n'.join(lines) + '\n', encoding='utf-8')
     json_path.write_text(output, encoding='utf-8')
 
