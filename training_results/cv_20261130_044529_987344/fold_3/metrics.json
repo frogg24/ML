@@ -1,0 +1,226 @@
+{
+  "settings": {
+    "epochs": 10,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "channels": 64,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.3,
+    "threshold": 0.5,
+    "seed": 42,
+    "cpu_threads": 4,
+    "feature_groups": [
+      "basic",
+      "wav2vec",
+      "hubert"
+    ],
+    "validation_fold": 3,
+    "calibration_fold": 4
+  },
+  "data": {
+    "fit_folds": [
+      0,
+      1,
+      2
+    ],
+    "fit_examples": 508,
+    "calibration_fold": 4,
+    "calibration_examples": 168,
+    "evaluation_fold": 3,
+    "evaluation_examples": 156,
+    "evaluation_speakers": [
+      "295"
+    ],
+    "test_used": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.32846452434490736,
+      "calibration_loss": 0.17383037409789376
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1251778446545357,
+      "calibration_loss": 0.07992189543942352
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.05859516583116356,
+      "calibration_loss": 0.05751871400426552
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.042124940380071196,
+      "calibration_loss": 0.0483286606192396
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.027831087462593208,
+      "calibration_loss": 0.04201336282555282
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.021291525661711483,
+      "calibration_loss": 0.04398887771547469
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.017752355129468794,
+      "calibration_loss": 0.03967349282195215
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.010964460231452155,
+      "calibration_loss": 0.03920534104864909
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.009036784231515126,
+      "calibration_loss": 0.04285774589211548
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.008991789343495336,
+      "calibration_loss": 0.04666765554880289
+    }
+  ],
+  "best_epoch": 8,
+  "best_calibration_loss": 0.03920534104864909,
+  "localization": {
+    "threshold": 0.5,
+    "match_iou": 0.5,
+    "frame": {
+      "matrix": {
+        "tp": 5816,
+        "tn": 42073,
+        "fp": 159,
+        "fn": 673
+      },
+      "accuracy": 0.9829231748116829,
+      "precision": 0.9733891213389121,
+      "recall": 0.8962860224996148,
+      "specificity": 0.9962350824019701,
+      "balanced_accuracy": 0.9462605524507924,
+      "f1": 0.9332477535301669,
+      "always_real": {
+        "matrix": {
+          "tp": 0,
+          "tn": 42232,
+          "fp": 0,
+          "fn": 6489
+        },
+        "accuracy": 0.8668130785492909,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.5,
+        "f1": 0.0
+      },
+      "average_precision": 0.9831782438202855,
+      "roc_auc": 0.9961321224508896
+    },
+    "durations": [
+      {
+        "minimum_ms": 0,
+        "found": 58,
+        "missed": 18,
+        "truth_total": 76,
+        "unmatched_predictions": 129,
+        "false_alarm_records": 12,
+        "negative_records": 80,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 4,
+            "total": 40
+          },
+          "REAL_SPLICE": {
+            "alarms": 8,
+            "total": 40
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          20.0,
+          20.0,
+          20.0,
+          20.0,
+          40.0,
+          40.0,
+          100.0,
+          120.0,
+          160.0,
+          220.0,
+          240.0,
+          280.0
+        ]
+      },
+      {
+        "minimum_ms": 100,
+        "found": 58,
+        "missed": 18,
+        "truth_total": 76,
+        "unmatched_predictions": 74,
+        "false_alarm_records": 6,
+        "negative_records": 80,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 1,
+            "total": 40
+          },
+          "REAL_SPLICE": {
+            "alarms": 5,
+            "total": 40
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          100.0,
+          120.0,
+          160.0,
+          220.0,
+          240.0,
+          280.0
+        ]
+      },
+      {
+        "minimum_ms": 200,
+        "found": 58,
+        "missed": 18,
+        "truth_total": 76,
+        "unmatched_predictions": 61,
+        "false_alarm_records": 3,
+        "negative_records": 80,
+        "false_alarms_by_type": {
+          "BONAFIDE": {
+            "alarms": 1,
+            "total": 40
+          },
+          "REAL_SPLICE": {
+            "alarms": 2,
+            "total": 40
+          }
+        },
+        "median_start_error_ms": 10.0,
+        "median_end_error_ms": 20.0,
+        "longest_false_runs_ms": [
+          220.0,
+          240.0,
+          280.0
+        ]
+      }
+    ],
+    "split": "train",
+    "validation_fold": 3,
+    "epoch": 8,
+    "examples": 156,
+    "test_used": false
+  }
+}
